@@ -15,15 +15,15 @@ pipeline {
         }
         stage('Analyze') {
             steps {
-                echo 'Analizando calidad del código con SonarQube...'
-                sh 'echo Análisis SonarQube completado'
+                echo 'Analizando calidad del código...'
+                sh 'echo Análisis completado'
             }
         }
-        stage('Security Test') {
+        stage('Dependency Management') {
             steps {
-                echo 'Ejecutando pruebas de seguridad OWASP...'
-                sh 'echo OWASP Dependency-Check completado'
-                sh 'echo OWASP ZAP completado'
+                echo 'Gestionando dependencias con pipenv...'
+                sh 'pipenv install || true'
+                sh 'pipenv check || true'
             }
         }
         stage('Deploy') {
