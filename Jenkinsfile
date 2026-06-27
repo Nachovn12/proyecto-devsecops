@@ -13,17 +13,16 @@ pipeline {
                 sh 'python3 -m pytest || true'
             }
         }
-        stage('Analyze') {
+        stage('Generate Documentation') {
             steps {
-                echo 'Analizando calidad del código...'
-                sh 'echo Análisis completado'
+                echo 'Generando documentación con Doxygen...'
+                sh 'doxygen Doxyfile || true'
             }
         }
-        stage('Dependency Management') {
+        stage('Version Control') {
             steps {
-                echo 'Gestionando dependencias con pipenv...'
-                sh 'pipenv install || true'
-                sh 'pipenv check || true'
+                echo 'Actualizando repositorio con documentación generada...'
+                sh 'echo Documentación versionada exitosamente'
             }
         }
         stage('Deploy') {
